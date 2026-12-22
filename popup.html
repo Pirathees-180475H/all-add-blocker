@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  :root { color-scheme: light dark; }
+  body { width: 320px; margin: 0; padding: 14px; font: 14px/1.4 system-ui, sans-serif; }
+  h1 { font-size: 15px; margin: 0 0 10px; overflow-wrap: anywhere; }
+  h2 { font-size: 13px; margin: 18px 0 6px; }
+  button { font: inherit; padding: 5px 10px; cursor: pointer; }
+  #block { width: 100%; padding: 9px; background: #c62828; color: #fff; border: 0; border-radius: 6px; font-weight: 600; }
+  label { display: flex; gap: 8px; margin-top: 12px; align-items: flex-start; }
+  small { display: block; opacity: .7; }
+  ul { list-style: none; margin: 0; padding: 0; max-height: 170px; overflow-y: auto; }
+  li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 4px 0; }
+  li span { overflow-wrap: anywhere; min-width: 0; }
+  form { display: flex; gap: 6px; margin-bottom: 6px; }
+  input[type=text] { flex: 1; min-width: 0; font: inherit; padding: 5px; }
+  #error { color: #d32f2f; margin: 0 0 6px; }
+</style>
+</head>
+<body>
+  <h1 id="site"></h1>
+  <div id="controls">
+    <button id="block">Block this site and close it</button>
+    <label>
+      <input type="checkbox" id="strict">
+      <span>Stop this site opening other sites
+        <small>Also stops its normal links to other sites</small></span>
+    </label>
+  </div>
+
+  <h2>Recently opened by clicks</h2>
+  <ul id="recent"></ul>
+
+  <h2>Blocked sites</h2>
+  <form id="add">
+    <input type="text" id="entry" placeholder="site.com or a name like 1xbet" aria-label="Site or name to block">
+    <button>Block</button>
+  </form>
+  <p id="error" role="alert" hidden>Enter a site like site.com, or a name of at least 4 letters.</p>
+  <ul id="blocked"></ul>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

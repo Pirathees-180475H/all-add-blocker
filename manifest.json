@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Click Pop-up Blocker",
+  "version": "1.0",
+  "description": "Stops clicks from opening betting and ad sites. Mark any site to block it.",
+  "minimum_chrome_version": "120",
+  "incognito": "spanning",
+  "permissions": [
+    "declarativeNetRequest",
+    "storage",
+    "tabs",
+    "webNavigation",
+    "contextMenus"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": {
+    "default_title": "Click Pop-up Blocker",
+    "default_popup": "popup.html"
+  }
+}
