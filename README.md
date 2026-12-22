@@ -1,33 +1,53 @@
-# all-add-blocker
+# Click Pop-up Blocker
 
-**Click Pop-up Blocker** is a Chrome extension that stops clicks from opening betting and ad sites, and lets you mark any site to block.
+You click Play, and a betting site opens instead. This Chrome extension closes those tabs for you, and lets you block any other site with one click.
 
-## Features
+![Without the extension, one click opens a betting site in a new tab. With it, that tab is closed and you stay on your page.](docs/images/how-it-works.png)
 
-- Closes new tabs that lead to blocked sites, including through redirects.
-- Starts with a list of common betting sites. Blocking a name such as `1xbet` also catches mirror addresses like `1xbet-in.com`.
-- Block a site from the extension popup, the right-click menu, or the list of recently opened tabs.
-- Optional per-site setting that stops a site from opening any other site. This also stops its normal outside links.
+## What it does
+
+- **Closes betting pop-ups by itself.** Common betting sites such as 1xbet, 1win, melbet, mostbet, parimatch and bet365 are blocked from the start.
+- **Catches copycat addresses.** Blocking the name `1xbet` also blocks addresses like `1xbet-in.com`.
+- **Lets you mark any site.** Block the site you are on, or one that a click just opened.
+- **Calms down the worst pages.** One tick stops a site from opening any other site.
+- **Keeps your data with you.** Your block list stays in your browser, and nothing is sent anywhere.
 
 ## Install
 
-1. Download this repository (**Code > Download ZIP**) and unzip it.
-2. Open `chrome://extensions` and turn on **Developer mode**.
-3. Click **Load unpacked** and choose the folder that contains `manifest.json`.
-4. To use it in Incognito, open the extension's **Details** and turn on **Allow in Incognito**.
+1. On this page, click **Code**, then **Download ZIP**, and unzip it.
+2. Open `chrome://extensions` in Chrome.
+3. Turn on **Developer mode** (1 in the picture).
+4. Click **Load unpacked** (2) and choose the unzipped folder that has `manifest.json` in it.
+5. Click the puzzle icon in Chrome's toolbar and pin **Click Pop-up Blocker**.
 
-Needs Chrome 120 or newer, or another Chromium-based browser of the same version.
+![The Chrome extensions page with Developer mode and Load unpacked marked](docs/images/install.png)
 
-## Privacy
+Keep the folder after installing, because Chrome runs the extension from it. You need Chrome 120 or newer, on Windows, Mac or Linux.
 
-The extension sends no data anywhere. Your block list is stored in your browser. The list of recently opened tabs is kept in memory only and is cleared when the browser closes.
+### Use it in Incognito
 
-## Permissions
+On `chrome://extensions`, click **Details** on the extension and turn on **Allow in Incognito**. Your block list is shared with normal windows.
 
-| Permission | Why it is needed |
+![The Allow in Incognito switch](docs/images/incognito.png)
+
+## How to use it
+
+Click the extension's icon to open this panel:
+
+![The extension panel with its five parts numbered](docs/images/popup-guide.png)
+
+| I want to... | Do this |
 |---|---|
-| `declarativeNetRequest` | Block the sites on your list |
-| `webNavigation`, `tabs` | Notice new tabs opened by a page and close unwanted ones |
-| `storage` | Save your block list |
-| `contextMenus` | Add the right-click block options |
-| Access to all sites | Pop-ups can come from any page |
+| Block the site I am on | Click **Block this site and close it** (1) |
+| Stop a page where every click opens an ad | Open that page and tick **Stop this site opening other sites** (2) |
+| Block a site that a click just opened | Find it under **Recently opened by clicks** and press **Block** (3) |
+| Block a site I already know | Type its address or name and press **Block** (4) |
+| Undo a block | Press **Unblock** next to it (5) |
+
+You can also right-click a page or a link and choose the block option.
+
+## Good to know
+
+- **Stop this site opening other sites** also stops that site's normal outside links, including "Sign in with Google". Use it only on pages that keep opening ads.
+- If a blocked site tries to open in the tab you are using, Chrome shows a "blocked" page. Press **Back** to return.
+- It stops pop-up tabs and blocked sites. It does not remove banner ads or video ads from pages.
